@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Skills — Suman Tamang</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="nav">
+    <div class="logo">Suman Tamang</div>
+    <ul class="nav-links">
+        <li><a th:href="@{/}">Home</a></li>
+        <li><a th:href="@{/about}">About</a></li>
+        <li><a th:href="@{/skills}">Skills</a></li>
+        <li><a th:href="@{/contact}">Contact</a></li>
+    </ul>
+</nav>
+
+<main class="container">
+    <h2>Skills</h2>
+    <table class="skills-table">
+        <thead><tr><th>Category</th><th>Skills</th></tr></thead>
+        <tbody>
+        <tr th:each="row : ${skillsTable}">
+            <td th:text="${row[0]}">Category</td>
+            <td th:text="${row[1]}">Skill list</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<footer class="footer"><p>&copy; 2025 Suman Tamang</p></footer>
+</body>
+</html>

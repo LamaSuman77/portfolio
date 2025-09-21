@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Contact — Suman Tamang</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="nav">
+    <div class="logo">Suman Tamang</div>
+    <ul class="nav-links">
+        <li><a th:href="@{/}">Home</a></li>
+        <li><a th:href="@{/about}">About</a></li>
+        <li><a th:href="@{/skills}">Skills</a></li>
+        <li><a th:href="@{/contact}">Contact</a></li>
+    </ul>
+</nav>
+
+<main class="container">
+    <h2>Contact</h2>
+
+    <p>Email: <a th:href="'mailto:' + ${email}" th:text="${email}">sumanofficial0077@gmail.com</a></p>
+    <p>Phone: <span th:text="${phone}">--------</span></p>
+
+    <form th:action="@{/contact}" method="post" class="contact-form">
+        <label>Name<br><input type="text" name="name" required></label><br>
+        <label>Email<br><input type="email" name="email" required></label><br>
+        <label>Phone<br><input type="text" name="phone"></label><br>
+        <label>Subject<br><input type="text" name="subject" th:value="${subjectDefault}"></label><br>
+        <label>Message<br><textarea name="message" rows="5" required></textarea></label><br>
+        <button type="submit" class="btn">Send</button>
+    </form>
+
+    <div th:if="${success}" class="success">Thank you! Your message has been received.</div>
+</main>
+
+<footer class="footer"><p>&copy; 2025 Suman Tamang</p></footer>
+</body>
+</html>

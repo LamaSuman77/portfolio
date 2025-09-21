@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>About Me — Suman Tamang</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            background: linear-gradient(180deg, #050507, #07080a);
+            color: #e0e6f5;
+            font-family: Inter,Segoe UI,Roboto,Arial,sans-serif;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h1, h2 {
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        h1 span, h2 span {
+            background: linear-gradient(90deg, #ffd700, #ff8c00, #ff4500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Intro animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile {
+            width: 200px;
+            border-radius: 50%;
+            box-shadow: 0px 0px 20px rgba(255, 215, 0, 0.6);
+            margin-bottom: 1rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .skill {
+            background: #0b1218;
+            padding: 0.7rem 1.2rem;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: default;
+        }
+
+        .skill:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 0px 15px #ffae00;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .timeline {
+            border-left: 3px solid #ffd700;
+            padding-left: 1rem;
+            margin-top: 1rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: slideIn 0.6s forwards;
+        }
+
+        .timeline-item:nth-child(odd) {
+            animation-delay: 0.3s;
+        }
+        .timeline-item:nth-child(even) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes slideIn {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .btn {
+            background: #0d6efd;
+            padding: 0.7rem 1.5rem;
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #0b5ed7;
+        }
+    </style>
+</head>
+<body>
+<header th:fragment="nav">
+    <nav class="nav">
+        <div class="logo">Suman Tamang</div>
+        <ul class="nav-links">
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a th:href="@{/about}">About</a></li>
+            <li><a th:href="@{/skills}">Skills</a></li>
+            <li><a th:href="@{/contact}">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+    <!-- Hero Section -->
+    <section class="section fade-in">
+        <h1>Hi — I'm <span>Suman Tamang</span></h1>
+        <img th:src="@{/images/profile.jpg}" alt="Suman photo" class="profile">
+        <p>
+            I'm a passionate <b>developer, digital artist, and debugger</b>. I love turning ideas into reality with <b>HTML, CSS, JS, Python, and Java</b>.
+            My journey began with art, which now inspires my creativity in coding and design.
+        </p>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section fade-in">
+        <h2>My Skills</h2>
+        <div class="skills">
+            <div class="skill">HTML & CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">Python</div>
+            <div class="skill">Java</div>
+            <div class="skill">Digital Art</div>
+            <div class="skill">UI/UX Design</div>
+            <div class="skill">Debugging</div>
+        </div>
+    </section>
+
+    <!-- Timeline / Education & Experience -->
+    <section class="section fade-in">
+        <h2>My Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>2018 — Started Learning Coding</h3>
+                <p>Explored HTML, CSS, and basic JS. Developed curiosity for solving problems and building creative websites.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>2020 — Python & Java</h3>
+                <p>Dove into Python projects and Java debugging. Loved coding challenges and building applications.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>2022 — College & Digital Art</h3>
+                <p>Started college at <b>Patan College for Professional Studies</b> while continuing digital art and web development projects.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>2025 — Full Portfolio & Projects</h3>
+                <p>Focused on creating this portfolio, integrating multimedia, and exploring new technologies for creative coding.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Button -->
+    <section class="section fade-in" style="text-align:center;">
+        <a class="btn" th:href="@{/contact}">Let's Connect</a>
+    </section>
+</main>
+
+<footer class="footer fade-in">
+    <p>&copy; 2025 Suman Tamang</p>
+</footer>
+
+<script>
+    // Fade-in animation for multiple elements
+    document.addEventListener('DOMContentLoaded', function () {
+        const faders = document.querySelectorAll('.fade-in');
+        faders.forEach((el, index) => {
+            el.style.animationDelay = `${index * 0.3}s`;
+            el.style.animationFillMode = 'forwards';
+        });
+    });
+</script>
+</body>
+</html>
